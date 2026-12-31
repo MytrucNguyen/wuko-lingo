@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconButton } from "@/components/IconButton";
 import { ExitConfirmModal } from "./ExitConfirmModal";
 
@@ -9,6 +9,7 @@ type Props = {
   progressTotal: number;
   progressCurrent: number;
   showProgress?: boolean;
+  title?: string;
   children: ReactNode;
 };
 
@@ -17,9 +18,23 @@ export function LessonShell({
   progressTotal,
   progressCurrent,
   showProgress = true,
+  title = "Lesson",
   children,
 }: Props) {
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const bodyRef = useRef<HTMLElement>(null);
+  const firstRender = useRef(true);
+
+  // Each exercise replaces the last one, and the button that had focus goes
+  // with it. Move focus to the new screen so a keyboard or screen reader user
+  // carries on from its top instead of from the top of the page.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    bodyRef.current?.focus();
+  }, [progressCurrent, showProgress]);
 
   return (
     <div className="lesson-shell">
@@ -54,7 +69,15 @@ export function LessonShell({
         )}
         <span className="lesson-shell-spacer" aria-hidden="true" />
       </header>
-      <main className="lesson-shell-body">{children}</main>
+      <main
+        id="content"
+        ref={bodyRef}
+        tabIndex={-1}
+        className="lesson-shell-body"
+      >
+        <h1 className="sr-only">{title}</h1>
+        {children}
+      </main>
 
       <ExitConfirmModal
         moduleSlug={moduleSlug}

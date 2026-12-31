@@ -3,7 +3,7 @@ import { Footer } from "@/app/_components/Footer";
 import { Courses } from "@/app/(home)/_components/Courses";
 
 export const metadata = {
-  title: "Courses - Wuko Lingo",
+  title: "Courses",
   description: "Pick a language to learn with Wuko.",
 };
 
@@ -11,8 +11,8 @@ export default function CoursesPage() {
   return (
     <>
       <Nav />
-      <main className="courses-page">
-        <Courses />
+      <main id="content" tabIndex={-1} className="courses-page">
+        <Courses as="h1" />
       </main>
       <Footer />
     </>

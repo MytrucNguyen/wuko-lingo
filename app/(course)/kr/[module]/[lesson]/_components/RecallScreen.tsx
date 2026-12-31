@@ -80,7 +80,7 @@ export function RecallScreen({ exercise, onAnswer }: Props) {
           onClick={handleTapLetter}
           ariaLabel="Hear this"
         >
-          {display}
+          <span lang="ko">{display}</span>
         </Button>
       }
       options={shuffledOptions}

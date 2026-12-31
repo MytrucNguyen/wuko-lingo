@@ -16,7 +16,11 @@ type Props = {
 function highlightHangul(text: string) {
   return text.split(/([ㄱ-ㅎㅏ-ㅣ가-힣]+)/g).map((part, i) => {
     if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(part)) {
-      return <span key={i} className="prompt-hangul">{part}</span>;
+      return (
+        <span key={i} className="prompt-hangul" lang="ko">
+          {part}
+        </span>
+      );
     }
     return <span key={i}>{part}</span>;
   });
@@ -56,7 +60,9 @@ export function MeetScreen({ exercise, onNext, onBack, canGoBack }: Props) {
       <p className="meet-screen-prompt">{highlightHangul(exercise.prompt)}</p>
 
       <div className="meet-letter-card">
-        <div className="meet-letter">{target.char}</div>
+        <div className="meet-letter" lang="ko">
+          {target.char}
+        </div>
         <button
           className="meet-speaker"
           data-state={voicesLoading ? "loading" : speaking ? "playing" : "idle"}

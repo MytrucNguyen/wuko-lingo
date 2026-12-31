@@ -1,9 +1,9 @@
 export function BackgroundDoodles() {
   return (
     <>
-      <div className="doodle star1">✦</div>
-      <div className="doodle star2">✦</div>
-      <div className="doodle star3">✦</div>
+      <div className="doodle star1" aria-hidden="true">✦</div>
+      <div className="doodle star2" aria-hidden="true">✦</div>
+      <div className="doodle star3" aria-hidden="true">✦</div>
       <svg
         className="doodle squiggle1"
         width="60"

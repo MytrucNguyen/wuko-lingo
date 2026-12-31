@@ -6,7 +6,7 @@ export function Hero() {
     <section className="hero">
       <div className="hero-text">
         <div className="hero-hello">
-          <span className="hero-hello-dot"></span>
+          <span className="hero-hello-dot" aria-hidden="true"></span>
           <span>Hi! I&apos;m Wuko, your language buddy.</span>
         </div>
         <h1 className="hero-headline">
@@ -29,7 +29,9 @@ export function Hero() {
 
       <div className="hero-illo">
         <div className="wuko-card">
-          <div className="wuko-speech">안녕! Hi!</div>
+          <div className="wuko-speech">
+            <span lang="ko">안녕!</span> Hi!
+          </div>
           <div className="wuko-card-tag">say hi!</div>
           <Image
             src="/mascot/wuko-wave.png"

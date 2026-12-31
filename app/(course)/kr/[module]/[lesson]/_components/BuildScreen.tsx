@@ -6,6 +6,7 @@ import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
 import { WukoNote } from "@/components/WukoNote";
 import type { Exercise, Jamo, Consonant, Vowel } from "@/lib/kr/types";
+import { withKo } from "@/components/Ko";
 
 type Props = {
   exercise: Exercise;
@@ -69,7 +70,7 @@ export function BuildScreen({ exercise, onNext, onBack, canGoBack }: Props) {
   return (
     <div className="build-screen">
       {exercise.note && <WukoNote label="how this works">{exercise.note}</WukoNote>}
-      <p className="meet-screen-prompt">{exercise.prompt}</p>
+      <p className="meet-screen-prompt">{withKo(exercise.prompt)}</p>
 
       <div className="build-picker">
         <div className="build-picker-row">
@@ -83,10 +84,11 @@ export function BuildScreen({ exercise, onNext, onBack, canGoBack }: Props) {
                 variant="bare"
                 className="build-option"
                 dataState={consonant?.char === c.char ? "selected" : "idle"}
+                ariaPressed={consonant?.char === c.char}
                 onClick={() => pickConsonant(c)}
                 ariaLabel={`Consonant ${c.romanization}`}
               >
-                <span className="build-option-letter">{c.char}</span>
+                <span className="build-option-letter" lang="ko">{c.char}</span>
                 <span className="build-option-roman">{c.romanization}</span>
               </Button>
             ))}
@@ -104,10 +106,11 @@ export function BuildScreen({ exercise, onNext, onBack, canGoBack }: Props) {
                 variant="bare"
                 className="build-option"
                 dataState={vowel?.char === v.char ? "selected" : "idle"}
+                ariaPressed={vowel?.char === v.char}
                 onClick={() => pickVowel(v)}
                 ariaLabel={`Vowel ${v.romanization}`}
               >
-                <span className="build-option-letter">{v.char}</span>
+                <span className="build-option-letter" lang="ko">{v.char}</span>
                 <span className="build-option-roman">{v.romanization}</span>
               </Button>
             ))}
@@ -120,12 +123,12 @@ export function BuildScreen({ exercise, onNext, onBack, canGoBack }: Props) {
           <>
             <div className="build-equation">
               <div className="build-skeleton" data-orientation={vowel.orientation}>
-                <span className="build-cell build-cell-c">{consonant.char}</span>
-                <span className="build-cell build-cell-v">{vowel.char}</span>
+                <span className="build-cell build-cell-c" lang="ko">{consonant.char}</span>
+                <span className="build-cell build-cell-v" lang="ko">{vowel.char}</span>
               </div>
               <span className="build-equals" aria-hidden="true">=</span>
               <div className="build-block-tile">
-                <span className="build-block-letter">{block}</span>
+                <span className="build-block-letter" lang="ko">{block}</span>
                 {supported && (
                   <Button
                     variant="bare"
@@ -145,8 +148,12 @@ export function BuildScreen({ exercise, onNext, onBack, canGoBack }: Props) {
             <span className="build-roman">/ {blockRomanization(consonant, vowel)} /</span>
             <p className="build-rule">
               {vowel.orientation === "vertical"
-                ? `${vowel.char} is a vertical vowel, so it stands to the right of the consonant.`
-                : `${vowel.char} is a horizontal vowel, so it tucks in underneath the consonant.`}
+                ? withKo(
+                    `${vowel.char} is a vertical vowel, so it stands to the right of the consonant.`,
+                  )
+                : withKo(
+                    `${vowel.char} is a horizontal vowel, so it tucks in underneath the consonant.`,
+                  )}
             </p>
           </>
         ) : (

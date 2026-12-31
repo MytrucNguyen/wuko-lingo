@@ -22,7 +22,10 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Wuko Lingo: say hi to your language buddy",
+  title: {
+    default: "Wuko Lingo: say hi to your language buddy",
+    template: "%s · Wuko Lingo",
+  },
   description:
     "Learn languages by ear, with Wuko. No flashcards, no boring drills. Just sound-first, recall fast, build it yourself.",
 };
@@ -41,6 +44,10 @@ export default function RootLayout({
     >
       <body className="min-h-full font-sans">
         <ThemeScript />
+        {/* First Tab stop on every page: jumps past the menu to <main id="content">. */}
+        <a className="skip-link" href="#content">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

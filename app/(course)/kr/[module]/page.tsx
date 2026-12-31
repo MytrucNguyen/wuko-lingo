@@ -3,6 +3,17 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/app/_components/Nav";
 import { Footer } from "@/app/_components/Footer";
 import { koreanCourse } from "@/lib/kr/content/modules";
+import { withKo } from "@/components/Ko";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ module: string }>;
+}) {
+  const { module: moduleSlug } = await params;
+  const mod = koreanCourse.modules.find((m) => m.slug === moduleSlug);
+  return { title: mod ? mod.title : "Module not found" };
+}
 
 export default async function ModulePage({
   params,
@@ -19,7 +30,7 @@ export default async function ModulePage({
   return (
     <>
       <Nav />
-      <main className="course-page">
+      <main id="content" tabIndex={-1} className="course-page">
         <Link href="/kr" className="course-back">← Back to Korean</Link>
 
         <header className="course-head">
@@ -54,8 +65,8 @@ export default async function ModulePage({
                     </div>
                     <div className="path-card">
                       {isFirst && <div className="path-badge">Start here</div>}
-                      <h3 className="path-title">{lesson.title}</h3>
-                      <p className="path-blurb">{lesson.blurb}</p>
+                      <h3 className="path-title">{withKo(lesson.title)}</h3>
+                      <p className="path-blurb">{withKo(lesson.blurb)}</p>
                       <div className="path-meta">
                         <span>{lesson.exercises.length} exercises</span>
                         <span className="path-meta-dot" aria-hidden="true">·</span>

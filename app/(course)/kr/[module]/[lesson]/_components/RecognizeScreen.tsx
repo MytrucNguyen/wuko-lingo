@@ -55,7 +55,11 @@ export function RecognizeScreen({ exercise, onAnswer }: Props) {
     );
     return shuffle(jamoOptions, exercise.id).map((j) => ({
       jamo: j,
-      label: <span className="choice-option-letter">{j.char}</span>,
+      label: (
+        <span className="choice-option-letter" lang="ko">
+          {j.char}
+        </span>
+      ),
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exercise.id]);
