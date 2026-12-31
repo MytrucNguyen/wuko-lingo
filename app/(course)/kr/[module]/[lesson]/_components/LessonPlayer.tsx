@@ -178,6 +178,7 @@ export function LessonPlayer({ lesson, moduleSlug, nextLessonSlug, nextLessonTit
 
     return (
       <LessonShell
+        title={lesson.title}
         moduleSlug={moduleSlug}
         progressTotal={queue.length}
         progressCurrent={queue.length}
@@ -197,6 +198,7 @@ export function LessonPlayer({ lesson, moduleSlug, nextLessonSlug, nextLessonTit
   if (activeTransition) {
     return (
       <LessonShell
+        title={lesson.title}
         moduleSlug={moduleSlug}
         progressTotal={queue.length}
         progressCurrent={currentIndex + 1}
@@ -219,6 +221,7 @@ export function LessonPlayer({ lesson, moduleSlug, nextLessonSlug, nextLessonTit
 
   return (
     <LessonShell
+        title={lesson.title}
       moduleSlug={moduleSlug}
       progressTotal={queue.length}
       progressCurrent={currentIndex}

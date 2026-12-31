@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <Nav />
-      <main className="not-found">
+      <main id="content" tabIndex={-1} className="not-found">
         <div className="not-found-illo">
           <Image
             src="/mascot/wuko-error.png"

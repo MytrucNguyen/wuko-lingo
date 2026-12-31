@@ -2,6 +2,7 @@
 
 import { IconButton } from "@/components/IconButton";
 import type { Exercise } from "@/lib/kr/types";
+import { withKo } from "@/components/Ko";
 
 type Props = {
   exercise: Exercise;
@@ -15,7 +16,7 @@ export function ExercisePlaceholder({ exercise, onNext, onBack, canGoBack }: Pro
     <div className="placeholder-screen">
       <div className="placeholder-badge">{exercise.type}</div>
       <h2 className="placeholder-title">This exercise type lands soon.</h2>
-      <p className="placeholder-prompt">{exercise.prompt}</p>
+      <p className="placeholder-prompt">{withKo(exercise.prompt)}</p>
       <p className="placeholder-note">Tap continue to keep moving through the lesson.</p>
       <div className="meet-nav">
         <IconButton variant="ghost" onClick={onBack} disabled={!canGoBack} ariaLabel="Previous exercise">

@@ -13,6 +13,11 @@ type Props = {
   type?: "button" | "submit";
   ariaLabel?: string;
   dataState?: string;
+  // Looks and acts disabled but stays focusable. Use it when the button the
+  // person just pressed is the one being switched off: a real `disabled`
+  // there throws keyboard focus back to the top of the page.
+  ariaDisabled?: boolean;
+  ariaPressed?: boolean;
 };
 
 const variantClass: Record<Variant, string> = {
@@ -33,6 +38,8 @@ export function Button({
   type = "button",
   ariaLabel,
   dataState,
+  ariaDisabled,
+  ariaPressed,
 }: Props) {
   const classes = `${variantClass[variant]} ${className}`.trim();
 
@@ -55,8 +62,10 @@ export function Button({
   return (
     <button
       type={type}
-      onClick={onClick}
+      onClick={ariaDisabled ? undefined : onClick}
       disabled={disabled}
+      aria-disabled={ariaDisabled || undefined}
+      aria-pressed={ariaPressed}
       aria-label={ariaLabel}
       data-state={dataState}
       className={classes}

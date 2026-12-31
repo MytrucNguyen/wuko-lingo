@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { withKo } from "@/components/Ko";
 
 type Props = {
   label?: string;
@@ -14,7 +15,9 @@ export function WukoNote({ label = "psst", size = "sm", children }: Props) {
   const body = (
     <div className="wuko-note-body">
       <span className="wuko-note-label">{label}</span>
-      <div className="wuko-note-content">{children}</div>
+      <div className="wuko-note-content">
+        {typeof children === "string" ? withKo(children) : children}
+      </div>
     </div>
   );
 

@@ -4,6 +4,7 @@ import { useSpeech } from "@/lib/kr/useSpeech";
 import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
 import type { Exercise } from "@/lib/kr/types";
+import { withKo } from "@/components/Ko";
 
 type Props = {
   exercise: Exercise;
@@ -42,7 +43,7 @@ export function BlockIntroScreen({ exercise, onNext, onBack, canGoBack }: Props)
 
   return (
     <div className="intro-screen">
-      <p className="meet-screen-prompt">{exercise.prompt}</p>
+      <p className="meet-screen-prompt">{withKo(exercise.prompt)}</p>
       {exercise.note && <p className="intro-lede">{exercise.note}</p>}
 
       <div className="intro-examples">
@@ -50,8 +51,8 @@ export function BlockIntroScreen({ exercise, onNext, onBack, canGoBack }: Props)
           <div className="intro-example" key={ex.block}>
             <div className="build-equation">
               <div className="build-skeleton" data-orientation={ex.orientation}>
-                <span className="build-cell build-cell-c">{ex.c}</span>
-                <span className="build-cell build-cell-v">{ex.v}</span>
+                <span className="build-cell build-cell-c" lang="ko">{ex.c}</span>
+                <span className="build-cell build-cell-v" lang="ko">{ex.v}</span>
               </div>
               <span className="build-equals" aria-hidden="true">=</span>
               <Button
@@ -62,7 +63,7 @@ export function BlockIntroScreen({ exercise, onNext, onBack, canGoBack }: Props)
                 }}
                 ariaLabel={`Hear ${ex.block}`}
               >
-                <span className="build-block-letter">{ex.block}</span>
+                <span className="build-block-letter" lang="ko">{ex.block}</span>
               </Button>
             </div>
             <p className="intro-rule">{ex.rule}</p>
