@@ -10,10 +10,12 @@ export default function Home() {
     <>
       <BackgroundDoodles />
       <Nav />
-      <Hero />
-      <div className="wave-divider" aria-hidden="true"></div>
-      <HowItWorks />
-      <CtaBand />
+      <main id="content" tabIndex={-1}>
+        <Hero />
+        <div className="wave-divider" aria-hidden="true"></div>
+        <HowItWorks />
+        <CtaBand />
+      </main>
       <Footer />
     </>
   );

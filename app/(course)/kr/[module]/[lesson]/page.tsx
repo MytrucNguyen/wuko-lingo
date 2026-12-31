@@ -2,6 +2,18 @@ import { notFound } from "next/navigation";
 import { koreanCourse } from "@/lib/kr/content/modules";
 import { LessonPlayer } from "./_components/LessonPlayer";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ module: string; lesson: string }>;
+}) {
+  const { module: moduleSlug, lesson: lessonSlug } = await params;
+  const lesson = koreanCourse.modules
+    .find((m) => m.slug === moduleSlug)
+    ?.lessons.find((l) => l.slug === lessonSlug);
+  return { title: lesson ? lesson.title : "Lesson not found" };
+}
+
 export default async function LessonPage({
   params,
 }: {

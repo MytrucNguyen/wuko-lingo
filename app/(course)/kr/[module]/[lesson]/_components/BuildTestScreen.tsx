@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { WukoNote } from "@/components/WukoNote";
 import { Button } from "@/components/Button";
+import { withKo } from "@/components/Ko";
 import { IconButton } from "@/components/IconButton";
 import { useSpeech } from "@/lib/kr/useSpeech";
 import { useSoundFeedback } from "@/lib/kr/useSoundFeedback";
@@ -111,7 +112,7 @@ export function BuildTestScreen({ exercise, onAnswer, listen = false }: Props) {
   return (
     <div className="build-screen">
       {exercise.note && <WukoNote label="your turn">{exercise.note}</WukoNote>}
-      <p className="meet-screen-prompt">{exercise.prompt}</p>
+      <p className="meet-screen-prompt">{withKo(exercise.prompt)}</p>
 
       {listen ? (
         <Button
@@ -158,10 +159,13 @@ export function BuildTestScreen({ exercise, onAnswer, listen = false }: Props) {
                 className="build-option"
                 dataState={cState(c)}
                 onClick={() => !revealed && setSelC(c)}
-                disabled={revealed}
+                ariaDisabled={revealed}
+                ariaPressed={selC?.char === c.char}
                 ariaLabel={`Consonant ${c.romanization}`}
               >
-                <span className="build-option-letter">{c.char}</span>
+                <span className="build-option-letter" lang="ko">
+                  {c.char}
+                </span>
               </Button>
             ))}
           </div>
@@ -179,10 +183,13 @@ export function BuildTestScreen({ exercise, onAnswer, listen = false }: Props) {
                 className="build-option"
                 dataState={vState(v)}
                 onClick={() => !revealed && setSelV(v)}
-                disabled={revealed}
+                ariaDisabled={revealed}
+                ariaPressed={selV?.char === v.char}
                 ariaLabel={`Vowel ${v.romanization}`}
               >
-                <span className="build-option-letter">{v.char}</span>
+                <span className="build-option-letter" lang="ko">
+                  {v.char}
+                </span>
               </Button>
             ))}
           </div>
@@ -201,9 +208,19 @@ export function BuildTestScreen({ exercise, onAnswer, listen = false }: Props) {
 
       {revealed && !wasCorrect && answer && (
         <div className="buildtest-correction">
-          It was {answer.c} + {answer.v}
+          It was <span lang="ko">{answer.c}</span> +{" "}
+          <span lang="ko">{answer.v}</span>
         </div>
       )}
+
+      {/* Always in the page, so a screen reader announces the result when it appears. */}
+      <p role="status" className="sr-only">
+        {revealed
+          ? wasCorrect
+            ? "Correct."
+            : `Not quite. It was ${ansC?.romanization ?? ""} plus ${ansV?.romanization ?? ""}.`
+          : ""}
+      </p>
 
       {revealed && (
         <div className="meet-nav">

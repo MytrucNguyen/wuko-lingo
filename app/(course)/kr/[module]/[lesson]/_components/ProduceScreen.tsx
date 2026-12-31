@@ -6,6 +6,7 @@ import { useSpeech } from "@/lib/kr/useSpeech";
 import { IconButton } from "@/components/IconButton";
 import { WukoNote } from "@/components/WukoNote";
 import type { Exercise, Jamo } from "@/lib/kr/types";
+import { withKo } from "@/components/Ko";
 
 type Props = {
   exercise: Exercise;
@@ -93,7 +94,7 @@ export function ProduceScreen({ exercise, onAnswer }: Props) {
   return (
     <div className="produce-screen">
       {exercise.note && <WukoNote label="how this works">{exercise.note}</WukoNote>}
-      <p className="meet-screen-prompt">{exercise.prompt}</p>
+      <p className="meet-screen-prompt">{withKo(exercise.prompt)}</p>
 
       <button
         type="button"
@@ -101,7 +102,7 @@ export function ProduceScreen({ exercise, onAnswer }: Props) {
         onClick={handleTapLetter}
         aria-label="Hear this letter"
       >
-        {target.char}
+        <span lang="ko">{target.char}</span>
       </button>
 
       <div className="produce-input-wrap" data-state={revealed ? (wasCorrect ? "correct" : "wrong") : "idle"}>
@@ -111,7 +112,7 @@ export function ProduceScreen({ exercise, onAnswer }: Props) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
-          disabled={revealed}
+          readOnly={revealed}
           placeholder="type the sound"
           className="produce-input"
           autoComplete="off"
@@ -121,6 +122,15 @@ export function ProduceScreen({ exercise, onAnswer }: Props) {
           aria-label="Type the romanization"
         />
       </div>
+
+      {/* Always in the page, so a screen reader announces the result when it appears. */}
+      <p role="status" className="sr-only">
+        {revealed
+          ? wasCorrect
+            ? "Correct."
+            : `Not quite. It was ${target.kind === "consonant" ? target.soundRoman : target.romanization}.`
+          : ""}
+      </p>
 
       {revealed && wasCorrect === false && (
         <div className="choice-correction">

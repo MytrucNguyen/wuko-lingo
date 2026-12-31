@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, type ReactNode } from "react";
 import { WukoNote } from "@/components/WukoNote";
 import { IconButton } from "@/components/IconButton";
 import { Button } from "@/components/Button";
+import { withKo } from "@/components/Ko";
 import { useSoundFeedback } from "@/lib/kr/useSoundFeedback";
 import { useSpeech } from "@/lib/kr/useSpeech";
 import type { Jamo } from "@/lib/kr/types";
@@ -75,7 +76,7 @@ export function ChoiceScreen({ prompt, note, display, options, correctJamo, onAn
   return (
     <div className="choice-screen">
       {note && <WukoNote label="how this works">{note}</WukoNote>}
-      <p className="meet-screen-prompt">{prompt}</p>
+      <p className="meet-screen-prompt">{withKo(prompt)}</p>
       <div className="choice-display">{display}</div>
 
       <div className={`choice-options choice-options-count-${options.length}`}>
@@ -86,12 +87,21 @@ export function ChoiceScreen({ prompt, note, display, options, correctJamo, onAn
             className="choice-option"
             dataState={stateFor(opt.jamo)}
             onClick={() => handlePick(opt.jamo)}
-            disabled={revealed}
+            ariaDisabled={revealed}
           >
             {opt.label}
           </Button>
         ))}
       </div>
+
+      {/* Always in the page, so a screen reader announces the result when it appears. */}
+      <p role="status" className="sr-only">
+        {revealed
+          ? wasCorrect
+            ? "Correct."
+            : `Not quite. It was ${correctJamo.kind === "consonant" ? correctJamo.soundRoman : correctJamo.romanization}.`
+          : ""}
+      </p>
 
       {wasWrong && (
         <div className="choice-correction">
